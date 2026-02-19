@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payoo | Home</title>
+
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <style>
+        * {
+            font-family: "Outfit", sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center bg-gradient-to-br from-indigo-100 via-white to-blue-100 px-4">
+
+    <!-- Header -->
+    <header
+        class="border-b-2 border-gray-500 w-full sticky top-0 bg-gradient-to-br from-indigo-100 via-white to-blue-100 z-10">
+        <section class="w-[450px] mx-auto py-3 flex justify-between items-center">
+
+            <section class="flex gap-1 items-center">
+                <div>
+                    <img class="w-[60px]" src="./assets/logo.png" alt="">
+                </div>
+                <section>
+                    <h2 class="text-2xl font-bold">$ <span id="user-current-balance">50,000</span></h2>
+                    <p class="text-neutral/50">Available Balance</p>
+                </section>
+            </section>
+
+            <section>
+                <a href="./index.html" class="btn btn-soft">
+                    <i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i> Logout
+                </a>
+            </section>
+
+        </section>
+    </header>
+
+    <!-- Welcome Section -->
+    <section class="w-[450px] mx-auto py-10 space-y-5">
+        <h2 class="text-3xl font-bold">Welcome to Pay<span class="text-primary">oo</span></h2>
+        <p class="text-neutral/50">Enjoy easy and convenient financial services with us. <br> Cashout charge is low and
+            affordable.</p>
+
+        <section class="grid grid-cols-3 gap-3">
+
+            <button onclick="showOnly('add-money')" class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <img src="./assets/opt-1.png" alt="">
+                <p>Add Money</p>
+            </button>
+
+            <button onclick="showOnly('cashout-main-section')" class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <img src="./assets/opt-2.png" alt="">
+                <p>Cashout</p>
+            </button>
+
+            <button onclick="showOnly('transfer-money')" class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <img src="./assets/opt-3.png" alt="">
+                <p>Transfer Money</p>
+            </button>
+
+            <button onclick="showOnly('get-bonus')" class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <img src="./assets/opt-4.png" alt="">
+                <p>Get Bonus</p>
+            </button>
+
+            <button class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <img src="./assets/opt-5.png" alt="">
+                <p>Pay Bill</p>
+            </button>
+
+            <button onclick="showOnly('history')" class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <img src="./assets/opt-6.png" alt="">
+                <p>Transactions</p>
+            </button>
+
+        </section>
+    </section>
+
+    <!-- Add Money Section -->
+    <section id="add-money" class="w-[450px] mx-auto py-5 hidden">
+        <h2 class="text-xl font-bold mb-5">Add Money</h2>
+        <form id="add-money-form" class="card bg-white shadow-2xl rounded-3xl border border-gray-100" action="#"
+            method="post">
+            <div class="card-body px-8 py-10">
+                <fieldset class="space-y-4">
+
+                    <label class="label font-semibold text-gray-600">Select Bank</label>
+                    <select id="add-money-bank" class="select w-full bg-base-200 rounded-full">
+                        <option disabled selected>Select a Bank</option>
+                        <option value="DBBL">DBBL</option>
+                        <option value="IBBL">IBBL</option>
+                        <option value="City">City Bank</option>
+                    </select>
+
+                    <div>
+                        <label class="label font-semibold text-gray-600">Bank Account Number</label>
+                        <input id="add-money-number" type="tel" inputmode="numeric" pattern="[0-9]{11}" maxlength="11"
+                            class="input input-bordered rounded-full bg-gray-100 w-full focus:outline-none focus:ring-2 focus:ring-primary transition"
+                            placeholder="Enter Bank 11 digit number" required />
+                    </div>
+
+                    <div>
+                        <label class="label font-semibold text-gray-600">Amount to Add</label>
+                        <input id="add-money-amount" type="number" inputmode="numeric" min="1"
+                            class="input input-bordered rounded-full bg-gray-100 w-full focus:outline-none focus:ring-2 focus:ring-primary transition"
+                            placeholder="Enter Amount to Add" required />
+                    </div>
+
+                    <div>
+                        <label class="label font-semibold text-gray-600">Pin Number</label>
+                        <input id="add-money-pin" type="password" inputmode="numeric" maxlength="4"
+                            class="input input-bordered w-full rounded-full bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary transition"
+                            placeholder="Enter 4 digit pin number" required />
+                    </div>
+
+                    <button id="add-money-btn" type="submit"
+                        class="btn btn-primary w-full rounded-full mt-4 shadow-lg hover:scale-105 transition duration-300">
+                        Add Money
+                    </button>
+
+                </fieldset>
+            </div>
+        </form>
+    </section>
+
+    <!-- Cashout Section -->
+    <section id="cashout-main-section" class="w-[450px] mx-auto py-5 hidden">
+        <h2 class="text-xl font-bold mb-5">Cash Out</h2>
+        <form id="cashout-form" class="card bg-white shadow-2xl rounded-3xl border border-gray-100" action="#"
+            method="post">
+            <div class="card-body px-8 py-10">
+                <fieldset class="space-y-4">
+
+                    <div>
+                        <label class="label font-semibold text-gray-600">Agent Number</label>
+                        <input id="cashout-agent-number-input" type="tel" inputmode="numeric" pattern="[0-9]{11}"
+                            maxlength="11"
+                            class="input input-bordered rounded-full bg-gray-100 w-full focus:outline-none focus:ring-2 focus:ring-primary transition"
+                            placeholder="Enter 11 digit number" required />
+                    </div>
+
+                    <div>
+                        <label class="label font-semibold text-gray-600">Amount</label>
+                        <input id="cashout-amount-input-field" type="number" inputmode="numeric" min="1"
+                            class="input input-bordered rounded-full bg-gray-100 w-full focus:outline-none focus:ring-2 focus:ring-primary transition"
+                            placeholder="Enter amount to withdraw" required />
+                    </div>
+
+                    <div>
+                        <label class="label font-semibold text-gray-600">Pin Number</label>
+                        <input id="cashout-pin-input-field" type="password" inputmode="numeric" maxlength="4"
+                            class="input input-bordered w-full rounded-full bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary transition"
+                            placeholder="Enter 4 digit pin number" required />
+                    </div>
+
+                    <button id="cashout-submit-button" type="submit"
+                        class="btn btn-primary w-full rounded-full mt-4 shadow-lg hover:scale-105 transition duration-300">
+                        Withdraw Money
+                    </button>
+
+                </fieldset>
+            </div>
+        </form>
+    </section>
+
+    <!-- Transfer Money Section -->
+    <section id="transfer-money" class="w-[450px] mx-auto py-5 hidden">
+        <h2 class="text-xl font-bold mb-5">Transfer Money</h2>
+
+        <form id="transfer-money-form"
+            class="card bg-white shadow-2xl rounded-3xl border border-gray-100 w-[450px] px-8 py-10" action="#"
+            method="post">
+            <fieldset class="space-y-6">
+
+                <div>
+                    <label for="user-account-number" class="label font-semibold text-gray-600">User Account
+                        Number</label>
+                    <input id="user-account-number" type="tel" inputmode="numeric" pattern="[0-9]{11}" maxlength="11"
+                        placeholder="Enter 11 digit number"
+                        class="input input-bordered rounded-full bg-gray-100 w-full focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                        required />
+                </div>
+
+                <div>
+                    <label for="transfer-amount" class="label font-semibold text-gray-600">Amount</label>
+                    <input id="transfer-amount" type="number" inputmode="numeric" min="1"
+                        placeholder="Enter amount to transfer"
+                        class="input input-bordered rounded-full bg-gray-100 w-full focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                        required />
+                </div>
+
+                <div>
+                    <label for="transfer-pin" class="label font-semibold text-gray-600">Pin Number</label>
+                    <input id="transfer-pin" type="password" inputmode="numeric" maxlength="4"
+                        placeholder="Enter 4 digit pin number"
+                        class="input input-bordered rounded-full bg-gray-100 w-full focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                        required />
+                </div>
+
+                <button id="transfer-money-btn" type="submit"
+                    class="btn btn-primary w-full rounded-full mt-6 shadow-lg hover:scale-105 transition duration-300">
+                    Send Now
+                </button>
+
+            </fieldset>
+        </form>
+    </section>
+
+    <!-- Get Bonus Section -->
+    <section id="get-bonus" class="w-[450px] mx-auto py-5 hidden">
+        <h2 class="text-xl font-bold mb-5">Get Bonus</h2>
+
+        <form id="get-bonus-form" class="card bg-white shadow-2xl rounded-3xl border border-gray-100 px-8 py-10"
+            action="#" method="post">
+            <fieldset class="space-y-4">
+
+                <!-- Coupon Input -->
+                <div>
+                    <label for="bonus-coupon" class="label font-semibold text-gray-600">Enter Bonus Coupon</label>
+                    <input id="bonus-coupon" type="text" placeholder="Enter your coupon"
+                        class="input input-bordered rounded-full bg-gray-100 w-full focus:outline-none focus:ring-2 focus:ring-purple-600 transition px-4 py-3"
+                        required>
+                </div>
+
+                <!-- Submit Button -->
+                <button id="get-bonus-btn" type="submit"
+                    class="btn bg-purple-700 hover:bg-purple-800 text-white w-full rounded-full py-3 mt-4 shadow-lg transition duration-300">
+                    Get Bonus
+                </button>
+
+            </fieldset>
+        </form>
+    </section>
+
+
+
+
+
+<!-- Get bonus section -->
+
+
+
+
+    <!-- Transaction history -->
+    <section id="history" class="w-[450px] mx-auto py-5 hidden">
+        <h2 class="text-xl font-bold mb-5">Transactions</h2>
+        <div id="history-container"></div>
+    </section>
+
+    <script src="./script/all.js"></script>
+
+</body>
+
+</html>

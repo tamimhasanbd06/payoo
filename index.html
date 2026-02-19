@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payoo | Login</title>
+
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <style>
+        * {
+            font-family: "Outfit", sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-indigo-100 via-white to-blue-100 px-4">
+
+    <!-- Logo Section -->
+    <section class="mb-8 text-center">
+        <img src="./assets/Logo-full.png" alt="Payoo Logo"
+            class="w-48 mx-auto drop-shadow-lg hover:scale-105 transition duration-300">
+       
+    </section>
+
+    <!-- Login Card -->
+    <section class="w-full max-w-sm">
+        <form id="login-form" class="card bg-white shadow-2xl rounded-3xl border border-gray-100" action="#" method="post">
+            <div class="card-body px-8 py-10">
+
+               
+
+                <fieldset class="space-y-4">
+
+                    <!-- Mobile -->
+                    <div>
+                        <label class="label font-semibold text-gray-600">
+                            Mobile Number
+                        </label>
+                        <input id="input-number" 
+                            type="tel" 
+                            inputmode="numeric" 
+                            pattern="[0-9]*" 
+                            maxlength="11" 
+                            class="input input-bordered w-full rounded-full bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary transition"
+                            placeholder="Enter your 11 digit number" required />
+                        <p id="number-error" class="text-red-500 text-sm mt-1 hidden">Please enter a valid 11-digit number.</p>
+                    </div>
+
+                    <!-- PIN -->
+                    <div>
+                        <label class="label font-semibold text-gray-600">
+                            4 Digit Pin
+                        </label>
+                        <input id="input-pin" 
+                            type="password" 
+                            inputmode="numeric" 
+                            maxlength="4" 
+                            class="input input-bordered w-full rounded-full bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary transition"
+                            placeholder="Enter 4 digit pin" required />
+                        <p id="pin-error" class="text-red-500 text-sm mt-1 hidden">PIN must be 4 digits.</p>
+                    </div>
+
+                    <!-- Button -->
+                    <button id="login-btn" type="submit"
+                        class="btn btn-primary w-full rounded-full mt-4 shadow-lg hover:scale-105 transition duration-300">
+                        Login
+                    </button>
+
+                </fieldset>
+            </div>
+        </form>
+    </section>
+
+    <script src="./script/logoin.js"></script>
+
+</body>
+
+</html>
